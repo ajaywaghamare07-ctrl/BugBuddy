@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+<section class="hero compact">
+  <div class="eyebrow"><span class="dot"></span> YOUR DEBUGGING JOURNAL</div>
+  <h1>Past errors.<br><span>Lessons learned.</span></h1>
+  <p class="subhead">Your last 50 explanations are stored locally in this app.</p>
+</section>
+<section class="panel history-panel">
+  {% if rows %}
+    {% for row in rows %}
+    <article class="history-item">
+      <div class="history-meta"><span class="lang-tag">{{ row['language']|upper }}</span><time>{{ row['created_at'] }}</time></div>
+      <pre>{{ row['error_text'] }}</pre>
+      <p>{{ row['explanation'] }}</p>
+      <form method="POST" action="{{ url_for('delete_history', item_id=row['id']) }}" onsubmit="return confirm('Delete this saved error?')"><button class="text-button danger" type="submit">Delete</button></form>
+    </article>
+    {% endfor %}
+  {% else %}
+    <div class="empty"><div class="empty-icon">⌁</div><h2>No saved errors yet</h2><p>Explain your first error and it will appear here.</p><a class="button primary" href="{{ url_for('index') }}">Explain an error</a></div>
+  {% endif %}
+</section>
+{% endblock %}
